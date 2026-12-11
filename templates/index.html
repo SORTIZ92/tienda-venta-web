@@ -4,20 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Momento de Paz - Mi Cafeteria</title>
+    <title>Momento de Paz - Mi Cafetería</title>
 
-
-    <!-- Define la imagen que aparece en la pesta�a de arriba en el navegador (Favicon) -->
     <link rel="icon" type="image/jpg" href="{{ url_for('static', filename='cafe_app.jpg') }}">
-    <!-- Versi�n de respaldo del �cono para asegurar que se vea en navegadores antiguos-->
     <link rel="shortcut icon" href="{{ url_for('static', filename='cafe_app.jpg') }}">
-    <!-- El �cono que se usar� si el usuario guarda tu p�gina como acceso directo en la pantalla de su iPhone -->
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='cafe_app.jpg') }}">
-    <!-- Indica que el sitio puede abrirse como una aplicaci�n a pantalla completa en Android -->
     <meta name="mobile-web-app-capable" content="yes">
-    <!-- Indica que el sitio puede abrirse como una aplicaci�n a pantalla completa en iOS (iPhone) -->
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <!-- Cambia el color de la barra de navegaci�n del celular para que combine con el fondo crema de tu web -->
     <meta name="theme-color" content="#fcf9f2">
 
     <style>
@@ -27,6 +20,7 @@
             margin: 0;
             color: #6a668a;
             line-height: 1.6;
+            padding-bottom: 80px;
         }
 
         header {
@@ -48,7 +42,33 @@
             color: #9e8e7d;
             margin-top: 10px;
         }
+.menu-categorias {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 25px 20px 10px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
 
+        .btn-categoria {
+            background-color: white;
+            color: #8ca38a;
+            border: 1px solid #8ca38a;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-categoria:hover,
+        .btn-categoria.activo {
+            background-color: #8ca38a;
+            color: white;
+            box-shadow: 0 4px 12px rgba(140, 163, 138, 0.3);
+        }
         .contenedor {
             display: flex;
             justify-content: center;
@@ -94,22 +114,192 @@
             color: #8ca38a;
             margin-bottom: 20px;
             letter-spacing: 1px;
+            font-weight: 600;
         }
 
-        .btn-ws {
+        .btn-agregar {
             background-color: #8ca38a;
             color: white;
-            text-decoration: none;
+            border: none;
+            width: 100%;
             padding: 12px;
             border-radius: 25px;
-            display: block;
-            font-weight: 400;
+            font-size: 1em;
+            cursor: pointer;
             letter-spacing: 1px;
+            transition: background 0.3s, transform 0.1s;
+        }
+
+        .btn-agregar:hover {
+            background-color: #7a8f78;
+        }
+
+        .btn-agregar:active {
+            transform: scale(0.97);
+        }
+
+        .btn-carrito-flotante {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #8ca38a;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 25px;
+            font-size: 1.05em;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+
+        .btn-carrito-flotante:hover {
+            transform: scale(1.05);
+            background-color: #7a8f78;
+        }
+
+        .badge-contador {
+            background-color: #fcf9f2;
+            color: #8ca38a;
+            font-weight: bold;
+            padding: 2px 9px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .modal-fondo {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1001;
+            justify-content: flex-end;
+        }
+
+        .panel-carrito {
+            background: #fcf9f2;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            padding: 25px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .carrito-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e6dfd1;
+            padding-bottom: 15px;
+        }
+
+        .carrito-header h2 {
+            margin: 0;
+            color: #8ca38a;
+            font-weight: 400;
+        }
+
+        .btn-cerrar {
+            background: none;
+            border: none;
+            font-size: 1.6em;
+            color: #9e8e7d;
+            cursor: pointer;
+        }
+
+        .lista-carrito {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin: 15px 0;
+        }
+
+        .item-carrito {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 12px 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #f0ede4;
+        }
+
+        .item-info h4 {
+            margin: 0 0 4px;
+            font-weight: 500;
+            font-size: 1em;
+        }
+
+        .item-info span {
+            font-size: 0.9em;
+            color: #8ca38a;
+        }
+
+        .controles-cantidad {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-cant {
+            background: #f3ede0;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            color: #6a668a;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .datos-cliente input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            border: 1px solid #e0d8c8;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .carrito-footer {
+            border-top: 1px solid #e6dfd1;
+            padding-top: 15px;
+        }
+
+        .total-fila {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25em;
+            font-weight: bold;
+            color: #6a668a;
+            margin-bottom: 15px;
+        }
+
+        .btn-enviar-ws {
+            background-color: #6a994e;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 25px;
+            font-size: 1.05em;
+            cursor: pointer;
             transition: background 0.3s;
         }
 
-        .btn-ws:hover {
-            background-color: #7a8f78;
+        .btn-enviar-ws:hover {
+            background-color: #58813f;
         }
 
         footer {
@@ -128,23 +318,199 @@
         <p class="subtitle">Disfruta el silencio, saborea el momento.</p>
     </header>
 
+    <!-- Barra de menú por categorías -->
+    <div class="menu-categorias">
+        <button class="btn-categoria activo" onclick="filtrarCategoria('Todos', this)">Todos</button>
+        {% for cat in categorias %}
+        <button class="btn-categoria" onclick="filtrarCategoria('{{ cat }}', this)">{{ cat }}</button>
+        {% endfor %}
+    </div>
+
+    <div class="contenedor">
+        {% for p in lista %}
+        <div class="producto" data-categoria="{{ p.categoria }}">
+            <img src="{{ url_for('static', filename=p.imagen) }}" alt="{{ p.nombre }}">
+            <h3>{{ p.nombre }}</h3>
+            <p class="precio">${{ p.precio }}</p>
+            <button class="btn-agregar" onclick="agregarAlCarrito('{{ p.nombre }}', {{ p.precio }})">
+                Agregar al pedido
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+
     <div class="contenedor">
         {% for p in lista %}
         <div class="producto">
             <img src="{{ url_for('static', filename=p.imagen) }}" alt="{{ p.nombre }}">
             <h3>{{ p.nombre }}</h3>
             <p class="precio">${{ p.precio }}</p>
-            <a href="https://wa.me/56996091997?text=Me gustaria disfrutar de un {{ p.nombre }}" class="btn-ws"
-                target="_blank">
-                Pedir con calma
-            </a>
+            <button class="btn-agregar" onclick="agregarAlCarrito('{{ p.nombre }}', {{ p.precio }})">
+                Agregar al pedido
+            </button>
         </div>
         {% endfor %}
     </div>
 
+    <button class="btn-carrito-flotante" onclick="abrirCarrito()">
+        <span>🛒 Mi Pedido</span>
+        <span class="badge-contador" id="contador-carrito">0</span>
+    </button>
+
+    <div class="modal-fondo" id="modal-carrito" onclick="cerrarSiEsFondo(event)">
+        <div class="panel-carrito">
+            <div class="carrito-header">
+                <h2>Tu Selección</h2>
+                <button class="btn-cerrar" onclick="cerrarCarrito()">&times;</button>
+            </div>
+
+            <div class="lista-carrito" id="lista-items-carrito">
+                <p style="text-align: center; color: #9e8e7d;">Tu carrito está vacío. Elige algo rico para disfrutar.</p>
+            </div>
+
+            <div class="datos-cliente">
+                <input type="text" id="nombre-cliente" placeholder="Tu nombre (opcional)">
+                <input type="text" id="nota-cliente" placeholder="Mesa, dirección o nota especial">
+            </div>
+
+            <div class="carrito-footer">
+                <div class="total-fila">
+                    <span>Total:</span>
+                    <span id="total-carrito">$0</span>
+                </div>
+                <button class="btn-enviar-ws" onclick="enviarPedidoWhatsApp()">
+                    Enviar pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
     <footer>
-        Hecho con carino para una tarde tranquila
+        Hecho con cariño para una tarde tranquila
     </footer>
+
+    <script>
+        // Número de WhatsApp de destino (cámbialo por uno de prueba antes de subir a repositorio público)
+        const TELEFONO_TIENDA = "56996091997";
+
+        let carrito = {};
+
+        function agregarAlCarrito(nombre, precio) {
+            if (carrito[nombre]) {
+                carrito[nombre].cantidad += 1;
+            } else {
+                carrito[nombre] = { precio: precio, cantidad: 1 };
+            }
+            actualizarVistaCarrito();
+        }
+
+        function cambiarCantidad(nombre, delta) {
+            if (!carrito[nombre]) return;
+            carrito[nombre].cantidad += delta;
+            if (carrito[nombre].cantidad <= 0) {
+                delete carrito[nombre];
+            }
+            actualizarVistaCarrito();
+        }
+
+        function actualizarVistaCarrito() {
+            const contenedorLista = document.getElementById('lista-items-carrito');
+            const contadorBadge = document.getElementById('contador-carrito');
+            const totalTexto = document.getElementById('total-carrito');
+
+            contenedorLista.innerHTML = '';
+            let cantidadTotal = 0;
+            let dineroTotal = 0;
+
+            const nombresProductos = Object.keys(carrito);
+
+            if (nombresProductos.length === 0) {
+                contenedorLista.innerHTML = '<p style="text-align: center; color: #9e8e7d;">Tu carrito está vacío. Elige algo rico para disfrutar.</p>';
+            } else {
+                nombresProductos.forEach(nombre => {
+                    const item = carrito[nombre];
+                    const subtotal = item.precio * item.cantidad;
+                    cantidadTotal += item.cantidad;
+                    dineroTotal += subtotal;
+
+                    contenedorLista.innerHTML += `
+                        <div class="item-carrito">
+                            <div class="item-info">
+                                <h4>${nombre}</h4>
+                                <span>$${item.precio} c/u &bull; Subtotal: $${subtotal}</span>
+                            </div>
+                            <div class="controles-cantidad">
+                                <button class="btn-cant" onclick="cambiarCantidad('${nombre}', -1)">-</button>
+                                <span>${item.cantidad}</span>
+                                <button class="btn-cant" onclick="cambiarCantidad('${nombre}', 1)">+</button>
+                            </div>
+                        </div>`;
+                });
+            }
+
+            contadorBadge.innerText = cantidadTotal;
+            totalTexto.innerText = '$' + dineroTotal;
+        }
+
+        function abrirCarrito() {
+            document.getElementById('modal-carrito').style.display = 'flex';
+        }
+
+        function cerrarCarrito() {
+            document.getElementById('modal-carrito').style.display = 'none';
+        }
+
+        function cerrarSiEsFondo(evento) {
+            if (evento.target.id === 'modal-carrito') {
+                cerrarCarrito();
+            }
+        }
+
+        function enviarPedidoWhatsApp() {
+            const nombresProductos = Object.keys(carrito);
+            if (nombresProductos.length === 0) {
+                alert("Agrega al menos un producto antes de enviar el pedido.");
+                return;
+            }
+
+            const nombreCliente = document.getElementById('nombre-cliente').value.trim();
+            const notaCliente = document.getElementById('nota-cliente').value.trim();
+
+            let mensaje = "Hola, me gustaría hacer el siguiente pedido en *Momento de Paz*:%0A%0A";
+            let total = 0;
+
+            nombresProductos.forEach(nombre => {
+                const item = carrito[nombre];
+                const subtotal = item.precio * item.cantidad;
+                total += subtotal;
+                mensaje += `• ${item.cantidad}x ${nombre} ($${subtotal})%0A`;
+            });
+
+            mensaje += `%0A*Total a pagar: $${total}*%0A`;
+
+            if (nombreCliente) mensaje += `%0A*Cliente:* ${encodeURIComponent(nombreCliente)}`;
+            if (notaCliente) mensaje += `%0A*Nota/Entrega:* ${encodeURIComponent(notaCliente)}`;
+
+            const urlWhatsApp = "https://wa.me/" + TELEFONO_TIENDA + "?text=" + mensaje;
+            window.open(urlWhatsApp, '_blank');
+        }
+
+        function filtrarCategoria(categoriaSeleccionada, botonPresionado) {
+            // Marca el botón seleccionado con color activo
+            document.querySelectorAll('.btn-categoria').forEach(btn => btn.classList.remove('activo'));
+            botonPresionado.classList.add('activo');
+
+            // Muestra u oculta las tarjetas según la categoría elegida
+            document.querySelectorAll('.producto').forEach(tarjeta => {
+                const categoriaProducto = tarjeta.getAttribute('data-categoria');
+                if (categoriaSeleccionada === 'Todos' || categoriaProducto === categoriaSeleccionada) {
+                    tarjeta.style.display = 'block';
+                } else {
+                    tarjeta.style.display = 'none';
+                }
+            });
+        }
+    </script>
 </body>
 
 </html>
